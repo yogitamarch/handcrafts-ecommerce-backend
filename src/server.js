@@ -41,9 +41,9 @@ const PORT = 3000;
   
 // Enable CORS for requests from localhost:5173
 app.use(cors({
-  origin: 'http://localhost:5173',  // Allow only your frontend to access the API
+  origin: '*',  // Allow only your frontend to access the API
   methods: 'GET, POST, PUT, DELETE',  // Specify allowed HTTP methods
-  credentials: true,  // Allow cookies or authorization headers
+  allowedHeaders: ['Content-Type', 'Authorization'], //allow.authorization.header
 }));
 
 

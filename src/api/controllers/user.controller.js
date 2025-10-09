@@ -119,7 +119,7 @@ class UserController {
   static async getProfile(req, res) {
     try {
       // The authentication middleware attcahes userId to re.user
-      const { id } = req.params;
+      const id = req.user.userId;
 
       // Fetch user profile from service layer
       const userProfile = await UserService.getUserProfile(id);
@@ -154,7 +154,7 @@ class UserController {
   static async updateProfile(req, res) {
     try {
       // Get userId from the auth middleware.
-      const { id } = req.params;   // 3
+      const id = req.user.userId;   // 3
       console.log(id);
       // Get update fields from the request body.
       const updates = req.body;      // email: admin12@gmail.com
